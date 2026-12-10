@@ -209,7 +209,7 @@
   html[data-display-mode="inline"] .app-screen-home .dessert-reading-room .library-mobile-tabs {
     position: fixed !important;
     bottom: 0 !important;
-    padding-bottom: 8px !important;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 

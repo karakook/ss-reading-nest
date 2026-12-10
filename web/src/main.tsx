@@ -9,6 +9,7 @@ import "./styles/dessert-room-v2.css";
 import "./styles/dessert-room-reference.css";
 import "./styles/mobile-release.css";
 import "./styles/reader-focus-nudge.css";
+import "./styles/interface-polish.css";
 
 const rootElement = document.getElementById("root");
 
@@ -39,6 +40,6 @@ if (rootElement) {
 } else {
   document.body.insertAdjacentHTML(
     "afterbegin",
-      `<main class="boot-diagnostics" role="alert"><strong>冰冰和星星的小书房加载状态</strong><p>Missing app root. Please refresh the widget.</p><dl><div><dt>resourceVersion</dt><dd>${READING_NEST_RESOURCE_VERSION}</dd></div><div><dt>bootStage</dt><dd>missing-root</dd></div></dl></main>`
+      `<main class="boot-diagnostics" role="alert"><strong>巴巴和小猫的书房加载状态</strong><p>Missing app root. Please refresh the widget.</p><dl><div><dt>resourceVersion</dt><dd>${READING_NEST_RESOURCE_VERSION}</dd></div><div><dt>bootStage</dt><dd>missing-root</dd></div></dl></main>`
   );
 }
