@@ -1,0 +1,146 @@
+/* Shared finishing rules, after the legacy illustration and host-layout layers.
+   Keep host viewport/composer positioning in mobile-release.css. */
+.app {
+  --ui-accent: #42677b;
+  --ui-accent-soft: #e6eef2;
+  --dessert-muted: #70635a;
+  caret-color: var(--ui-accent);
+}
+.app.library-theme-pink { --ui-accent: #8b4c60; --ui-accent-soft: #f4e8ec; }
+.app.library-theme-beige { --ui-accent: #725d3b; --ui-accent-soft: #eee8dc; }
+.app.library-theme-green { --ui-accent: #42664f; --ui-accent-soft: #e5eee7; }
+.app *, .app *::before, .app *::after { box-sizing: border-box; }
+.app :where(button, input, textarea, select) { font: inherit; }
+.app :where(input:not([type="checkbox"]):not([type="range"]), textarea, select) {
+  max-width: 100%;
+  min-width: 0;
+  font-size: max(1rem, 16px);
+}
+.app ::selection { color: var(--dessert-ink); background: var(--ui-accent-soft); }
+.app :where(button, a, input, textarea, select):focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 4px;
+}
+.app button { touch-action: manipulation; transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease; }
+.app button:not(:disabled):active { transform: translateY(1px); }
+.app button:disabled { cursor: not-allowed; }
+.app svg.lucide { flex-shrink: 0; }
+.app svg.lucide * { vector-effect: non-scaling-stroke; }
+.app :where(.reading-dashboard, .dashboard-main-grid, .dashboard-bottom-grid, .dashboard-side-stack, .home-shell, .continue-card-body, .library-book-info) { min-width: 0; }
+.app :where(.today-reading-value, .weekly-goal-copy, .continue-progress-meta, .reading-record-row) { font-variant-numeric: tabular-nums; }
+.app-screen-home .dessert-reading-room .library-heading-icon { width: 24px; height: 24px; margin-left: 12px; vertical-align: middle; color: var(--ui-accent); }
+.app-screen-home .dessert-reading-room .library-header h1 { font-size: clamp(28px, 3.5vw, 40px); line-height: 1.3; }
+.app-screen-home .dessert-reading-room .library-header p { font-size: 16px; line-height: 1.7; }
+.app-screen-home .dessert-reading-room :is(.continue-card, .bookshelf-section, .dessert-stat-card, .reading-reward-card) {
+  border-color: color-mix(in srgb, var(--dessert-line) 55%, var(--dessert-paper));
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(65, 49, 39, .05);
+}
+.app-screen-home .dessert-reading-room :is(.continue-card, .bookshelf-section, .dessert-stat-card, .reading-reward-card)::after { display: none; }
+.app-screen-home .dessert-reading-room :is(.continue-card, .bookshelf-section, .dessert-stat-card, .reading-reward-card) { background: var(--dessert-paper); }
+.app-screen-home .dessert-reading-room .continue-card { min-height: 280px; }
+.app-screen-home .dessert-reading-room .continue-card h2 { overflow-wrap: anywhere; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.5; }
+.app-screen-home .dessert-reading-room .continue-card p { font-size: 14px; line-height: 1.65; }
+.app-screen-home .dessert-reading-room .continue-card-actions { flex-wrap: wrap; }
+.app-screen-home .dessert-reading-room .continue-card-actions .action-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 12px 20px; border: 0; border-radius: 10px;
+  background: var(--ui-accent); color: white; box-shadow: none;
+}
+.app-screen-home .dessert-reading-room .continue-card-actions .action-primary svg { display: block; width: 18px; height: 18px; }
+.app-screen-home .dessert-reading-room .bookshelf-filters {
+  display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 12px 0 16px;
+  padding: 0; border: 0; border-bottom: 1px solid var(--dessert-line); background: transparent;
+}
+.app-screen-home .dessert-reading-room .bookshelf-filters button {
+  min-width: 0; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 2px solid transparent;
+  border-radius: 0; background: transparent; color: var(--dessert-muted); font-size: 14px; box-shadow: none;
+}
+.app-screen-home .dessert-reading-room .bookshelf-filters button[aria-pressed="true"] {
+  border-bottom-color: var(--ui-accent); color: var(--ui-accent); font-weight: 700; background: transparent;
+}
+.app-screen-home .dessert-reading-room .library-book-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; overflow: visible; padding: 0; }
+.app-screen-home .dessert-reading-room .library-book-card,
+.app-screen-home .dessert-reading-room .library-book-card:nth-child(n+5) {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center;
+  gap: 16px; min-width: 0; width: 100%; padding: 16px 4px; border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--dessert-line) 55%, transparent);
+  border-radius: 0; text-align: left; background: transparent; box-shadow: none;
+}
+.app-screen-home .dessert-reading-room .library-book-card:last-child { border-bottom: 0; }
+.app-screen-home .dessert-reading-room .library-book-card .library-cover { width: 56px; height: 76px; min-height: 0; border-radius: 4px; }
+.app-screen-home .dessert-reading-room .library-book-card .library-cover-title { font-size: 10px; }
+.app-screen-home .dessert-reading-room .library-book-info { display: grid; gap: 8px; }
+.app-screen-home .dessert-reading-room .library-book-info strong {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden; white-space: normal; overflow-wrap: anywhere; line-height: 1.6; font-size: 16px; color: var(--dessert-ink);
+}
+.app-screen-home .dessert-reading-room .library-book-info small { font-size: 14px; color: var(--dessert-muted); }
+.app-screen-home .dessert-reading-room .library-skin-switch button { min-width: 44px; min-height: 44px; }
+.app-screen-home .dessert-reading-room .library-skin-switch button[aria-pressed="true"] { outline: 2px solid var(--ui-accent); outline-offset: -4px; border-radius: 12px; }
+.app-screen-home .settings-skin-card[aria-pressed="true"] { outline: 2px solid var(--ui-accent); outline-offset: 3px; }
+.app-screen-home .settings-skin-card small { font-size: 14px; }
+.app-screen-home .dessert-reading-room .library-header-actions button { min-height: 44px; padding: 12px 16px; font-size: 14px; }
+.app-screen-home .dessert-reading-room .section-heading h2::after,
+.app-screen-home .dessert-stat-heading h2::after { content: none; }
+.app-screen-home .dessert-reading-room .section-heading > span { font-size: 14px; }
+.app-screen-home .dessert-reading-room .empty-nest { font-size: 16px; line-height: 1.75; }
+.app-screen-home .dessert-reading-room .empty-nest button { min-height: 44px; }
+@media (hover: hover) {
+  .app-screen-home .dessert-reading-room .library-book-card:hover { background: var(--ui-accent-soft); }
+}
+@media (max-width: 800px) {
+  .app-screen-home .dessert-reading-room .library-mobile-brand { grid-template-columns: 28px minmax(0, 1fr) 44px; }
+  .app-screen-home .dessert-reading-room .library-mobile-brand.has-expand { grid-template-columns: 28px minmax(0, 1fr) 44px 44px; }
+  .app-screen-home .dessert-reading-room .library-mobile-tabs { background: var(--dessert-paper) !important; border-top: 1px solid var(--dessert-line) !important; }
+  .app-screen-home .dessert-reading-room .library-mobile-tabs button,
+  .app-screen-home .dessert-reading-room .library-mobile-tabs button:last-child { font-size: 12px !important; line-height: 1.5; }
+  .app-screen-home .dessert-reading-room .library-mobile-tabs button[aria-pressed="true"] { background: var(--ui-accent-soft); color: var(--ui-accent); box-shadow: inset 0 3px var(--ui-accent); }
+  .app-screen-home .dessert-reading-room .bookshelf-section { padding: 20px 16px; }
+  .app-screen-home .dessert-reading-room .continue-card { min-height: 0; }
+  .app-screen-home .dessert-reading-room .library-header-illustration { flex-shrink: 0; }
+  .app-screen-home .dessert-reading-room .library-header-actions .library-quiet-action { display: none; }
+  .app-screen-home .dessert-reading-room .reading-reward-card { grid-template-columns: minmax(0, 1fr); }
+  .app-screen-home .dessert-reading-room .reward-cookie-row { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app *, .app *::before, .app *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 800px) {
+  html[data-host-embedding="embedded"] .app-screen-home .dessert-reading-room.library-app-shell {
+    padding-top: 0;
+  }
+  .app-screen-home .dessert-reading-room.library-app-shell .home-shell { padding-top: 32px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .home-shell > * { flex-shrink: 0; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-mobile-brand { margin-top: 0; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-header {
+    height: auto;
+    min-height: 180px;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-header-copy {
+    width: 100%;
+    align-self: start;
+  }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-header h1 { white-space: normal; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-skin-switch { height: auto; min-height: 60px; overflow: visible; padding-bottom: 4px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-skin-switch { gap: 4px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-mobile-tabs { background: var(--dessert-paper) !important; }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-mobile-tabs button[aria-pressed="true"] { background: var(--ui-accent-soft); border-radius: 8px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .continue-card { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; padding: 56px 16px 16px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .continue-card .library-cover.compact { width: 88px; height: 124px; min-height: 0; }
+  .app-screen-home .dessert-reading-room.library-app-shell .continue-card h2 { font-size: 22px; }
+  .app-screen-home .dessert-reading-room.library-app-shell .continue-card-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 340px) {
+  .app-screen-home .dessert-reading-room.library-app-shell .library-header h1 {
+    font-size: 26px;
+    line-height: 1.38;
+  }
+  .app-screen-home .dessert-reading-room.library-app-shell .library-heading-icon {
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+  }
+}

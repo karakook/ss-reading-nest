@@ -3,7 +3,6 @@ import type { CSSProperties } from "react";
 import {
   BookOpen,
   Eye,
-  Ellipsis,
   House,
   History,
   NotebookPen,
@@ -11,6 +10,7 @@ import {
   Maximize2,
   MessageSquareText,
   Palette,
+  PawPrint,
   Plus,
   RefreshCw,
   Settings,
@@ -233,7 +233,7 @@ export function Home(props: {
       </aside>
 
       <section className="home-shell">
-        <div className="library-mobile-brand">
+        <div className={`library-mobile-brand${props.onExpand ? " has-expand" : ""}`}>
           <span aria-hidden="true">✦</span>
           <strong>{partner.roomName}</strong>
           {props.onExpand ? (
@@ -261,10 +261,7 @@ export function Home(props: {
             <h1 aria-label={headerCopy.title}>
               {view === "library" ? `欢迎回来，${partner.viewerName}` : headerCopy.title}
               {view === "library" ? (
-                <>
-                  <span className="library-header-paw-emoji" aria-hidden="true">🐾</span>
-                  <HeaderPaw />
-                </>
+                <PawPrint className="library-heading-icon" aria-hidden="true" strokeWidth={1.8} />
               ) : null}
             </h1>
             <p>{headerCopy.subtitle}</p>
@@ -316,14 +313,14 @@ export function Home(props: {
                   onManage={props.onManage}
                   partner={partner}
                 />
-              ) : (
+              ) : !props.loading && !props.loadError ? (
                 <section className="continue-card continue-card-empty" aria-label="继续阅读">
                   <BookOpen aria-hidden="true" />
                   <h2>从一本新书开始</h2>
                   <p>导入一本小说，我们就从第一页慢慢读起。</p>
-                  <button type="button" className="action-primary" onClick={props.onNew}><Plus aria-hidden="true" />导入小说</button>
+                  <button type="button" className="action-primary" aria-label="小说共读：导入小说" onClick={props.onNew}><Plus aria-hidden="true" />导入小说</button>
                 </section>
-              )}
+              ) : null}
               <div className="dashboard-side-stack">
                 <TodayReadingCard reward={reward} />
                 <WeeklyGoalCard days={weeklyDays} />
@@ -340,6 +337,18 @@ export function Home(props: {
                 </div>
                 <span>{novels.length} 本小说</span>
               </div>
+            <div className="bookshelf-filters reference-bookshelf-filters" aria-label="书架筛选">
+              {FILTERS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={filter === option.value}
+                  onClick={() => setFilter(option.value)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
               {props.loading && novels.length === 0 ? (
                 <div className="empty-nest empty-nest-status" role="status">
                   <LoaderCircle className="empty-nest-icon is-spinning" aria-hidden="true" strokeWidth={1.8} />
@@ -348,7 +357,7 @@ export function Home(props: {
               ) : props.loadError && novels.length === 0 ? (
                 <div className="empty-nest empty-nest-status" role="alert">
                   <RefreshCw className="empty-nest-icon" aria-hidden="true" strokeWidth={1.8} />
-                  <p>书架暂时没有读取成功，小说仍在云端。</p>
+                  <p>书架暂时没有读取成功，请重试。</p>
                   {props.onRefresh ? (
                     <button type="button" className="book-action" onClick={props.onRefresh}>
                       <RefreshCw aria-hidden="true" strokeWidth={1.8} />
@@ -359,7 +368,7 @@ export function Home(props: {
               ) : novels.length === 0 ? (
                 <div className="empty-nest">书架里暂时没有小说。导入一本，我们就从第一页开始。</div>
               ) : visible.length === 0 ? (
-                <div className="empty-nest">这个筛选下还没有小说。</div>
+                <div className="empty-nest"><p>这个筛选下还没有小说。</p><button type="button" className="book-action" onClick={() => setFilter("all")}>查看全部书籍</button></div>
               ) : (
                 <div className="library-book-grid">
                   {visible.map((item, index) => (
@@ -396,24 +405,13 @@ export function Home(props: {
                     <span>展开书房</span>
                   </button>
                 ) : null}
-                <button type="button" className="library-add" aria-label="小说共读：导入小说" onClick={props.onNew}>
+                {novels.length > 0 || props.loading || props.loadError ? <button type="button" className="library-add" aria-label="小说共读：导入小说" onClick={props.onNew}>
                   <Plus className="library-action-icon" aria-hidden="true" strokeWidth={1.9} />
                   <span>导入小说</span>
-                </button>
+                </button> : null}
               </div>
             </div>
-            <div className="bookshelf-filters reference-bookshelf-filters" aria-label="书架筛选">
-              {FILTERS.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  aria-pressed={filter === option.value}
-                  onClick={() => setFilter(option.value)}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+
           </div>
         ) : view === "excerpts" ? (
           <ExcerptsView excerpts={excerpts} />
@@ -535,22 +533,6 @@ function DrawerView(props: { items: DrawerItem[] }) {
   );
 }
 
-function HeaderPaw() {
-  return (
-    <svg
-      className="library-header-paw"
-      viewBox="0 0 40 40"
-      aria-hidden="true"
-    >
-      <ellipse cx="20" cy="26" rx="10" ry="8.5" />
-      <ellipse cx="8.5" cy="18" rx="4.2" ry="5.1" transform="rotate(-25 8.5 18)" />
-      <ellipse cx="15.5" cy="10" rx="4.2" ry="5.3" transform="rotate(-9 15.5 10)" />
-      <ellipse cx="25.2" cy="9.5" rx="4.2" ry="5.3" transform="rotate(9 25.2 9.5)" />
-      <ellipse cx="32.2" cy="17.5" rx="4.2" ry="5.1" transform="rotate(25 32.2 17.5)" />
-    </svg>
-  );
-}
-
 function formatDrawerTime(value: string) {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return "";
@@ -616,7 +598,7 @@ function SettingsView(props: {
   onSkinChange: (skin: LibrarySkin) => void;
 }) {
   const skins: Array<{ value: LibrarySkin; label: string; note: string }> = [
-    { value: "blue", label: "奶油水蓝", note: "参考稿的默认甜点书房" },
+    { value: "blue", label: "奶油水蓝", note: "清爽柔和的蓝色" },
     { value: "pink", label: "草莓粉桃", note: "更软、更甜一点" },
     { value: "beige", label: "饼干米白", note: "温暖安静的纸张感" },
     { value: "green", label: "抹茶墨绿", note: "更深、更沉静的阅读色" }
@@ -942,7 +924,6 @@ function LibraryBookCard(props: {
           {missing ? "正文缺失" : props.item.session.status === "completed" ? "已完成" : `阅读中 · ${progress.percent}%`}
         </small>
       </span>
-      <Ellipsis className="library-book-more" aria-hidden="true" strokeWidth={1.8} />
     </button>
   );
 }

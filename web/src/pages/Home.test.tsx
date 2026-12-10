@@ -313,7 +313,8 @@ describe("Home novel bookshelf", () => {
     const onRefresh = vi.fn();
     renderHome({ bookshelf: [], loadError: true, onRefresh });
 
-    expect(screen.getByText("书架暂时没有读取成功，小说仍在云端。")).toBeInTheDocument();
+    expect(screen.getByText("书架暂时没有读取成功，请重试。")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "从一本新书开始" })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "重新读取书架" }));
     expect(onRefresh).toHaveBeenCalledTimes(1);
   });
